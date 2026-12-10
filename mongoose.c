@@ -30616,7 +30616,7 @@ static bool mg_ws_client_handshake(struct mg_connection *c) {
   } else {
     return true;  // Request is not yet received, quit event handler
   }
-  return false;  // Continue event handler
+  return !c->is_websocket || c->is_closing;  // Continue event handler unless...
 }
 
 static void mg_ws_cb(struct mg_connection *c, int ev, void *ev_data) {
